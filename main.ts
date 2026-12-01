@@ -9,10 +9,11 @@ if(typeof v=='string'){var s=v.toUpperCase();if(s=='TRUE')return true;if(s=='FAL
 return v==null?false:typeof v=='boolean'?v:v!=0}
 var CM=(a,b)=>(typeof a=='string'&&typeof b=='string'?(a=a.toLowerCase())<(b=b.toLowerCase()):a<b)?-1:(a>b?1:0)
 var CP=(a,b,o)=>{
-if(a==null)a=typeof b=='number'?0:typeof b=='string'?'':false
-if(b==null)b=typeof a=='number'?0:typeof a=='string'?'':false
+var bl=t=>t=='number'?0:t=='string'?'':false
+a==null&&(a=bl(typeof b))
+b==null&&(b=bl(typeof a))
 var r=typeof a==typeof b?CM(a,b):typeof a=='number'?-1:typeof a=='boolean'?1:typeof b=='boolean'?-1:1
-return o=='='?r==0:o=='<>'?r!=0:o=='<'?r<0:o=='>'?r>0:o=='<='?r<=0:r>=0}
+return{'=':r==0,'<>':r!=0,'<':r<0,'>':r>0,'<=':r<=0,'>=':r>=0}[o]}
 var X=/"((?:[^"]|"")*)"|([\d.]+)|([A-Za-z$][\w$]*)|(<>|[<>=]=?|[+*/^&%(),:-])/g,F=/^\$?([A-Z])\$?(\d+)$/,Q=o=>['=<>','&','+-','*/','^'].findIndex(s=>s.includes(o[0])),Z,P=s=>{
 Z=new Set
 var t=[]
@@ -61,52 +62,52 @@ if(o=='^'&&!x){if(!y)throw u;if(y<0)throw d0}
 var r=o=='+'?x+y:o=='-'?x-y:o=='*'?x*y:o=='/'?x/y:Math.pow(x,y)
 if(!isFinite(r))throw u
 return r}
-var U=(o,a)=>{var x=N(a);return o=='-'?0-x:o=='%'?x/100:x},A=(a,n)=>{
-var C2=n=='COUNT',K2=n=='CONCAT',s=0,c=0,mi=1/0,ma=-1/0,k='',pu=x=>{s+=x;c++;if(x<mi)mi=x;if(x>ma)ma=x}
+var U=(o,a)=>{var x=N(a);return o=='%'?x/100:o=='-'?0-x:x},A=(a,n)=>{
+var co=n=='COUNT',cc=n=='CONCAT',sm=0,ct=0,lo=1/0,hi=-1/0,tx='',pu=x=>{sm+=x;ct++;if(x<lo)lo=x;if(x>hi)hi=x}
 for(var e of a){
 if(e.r){
 for(var j=e.r[2];j<=e.r[3];j++)for(var i=e.r[0];i<=e.r[1];i++){
 var v=K(i*1000+j),nu=typeof v=='number'
-if(C2){nu&&c++;continue}
+if(co){nu&&ct++;continue}
 if(v&&v.e)throw v.e
-if(K2){k+=T(v);continue}
-nu&&pu(v)}}else if(C2){try{var v2=e();if(v2!=null){N(v2);c++}}catch{}}else{var v3=e();if(K2){k+=T(v3);continue}pu(N(v3))}}
-if(K2)return k
-if(C2)return c
-if(n[0]=='M')return n[1]=='I'?c?mi:0:c?ma:0
-if(!isFinite(s))throw u
-if(n[2]=='M')return s
-if(!c)throw d0
-return s/c}
+if(cc){tx+=T(v);continue}
+nu&&pu(v)}}else if(co){try{var w1=e();if(w1!=null){N(w1);ct++}}catch{}}else{var w2=e();if(cc){tx+=T(w2);continue}pu(N(w2))}}
+if(cc)return tx
+if(co)return ct
+if(n[0]=='M')return n[1]=='I'?ct?lo:0:ct?hi:0
+if(!isFinite(sm))throw u
+if(n[2]=='M')return sm
+if(!ct)throw d0
+return sm/ct}
 var L=(a,n)=>{
 if(n[2]=='N'){NA(a,1,1);return T(a[0]()).length}
 NA(a,0,2)
-var s=T(a[0]()),k=a.length>1?Math.trunc(N(a[1]())):1
+var tx=T(a[0]()),k=a.length>1?Math.trunc(N(a[1]())):1
 if(k<0)throw z
-return n[0]=='L'?s.slice(0,k):s.slice(Math.max(0,s.length-k))}
+return n[0]=='L'?tx.slice(0,k):k?tx.slice(-k):''}
 var J=a=>{
 NA(a,2,3)
-return B(a[0]())?a[1]():a.length>2?a[2]():false}
-var Y=s=>{if(!isFinite(s)||s<61||s>2958465)throw u;return s},D=(a,n)=>{
+return B(a[0]())?a[1]():a[2]?a[2]():false}
+var Y=x=>{if(!isFinite(x)||x<61||x>2958465)throw u;return x},D=(a,n)=>{
 if(n[3]=='E'){
 NA(a,3,3)
-var y=a.map(e=>Math.trunc(N(e())))
-if(y[0]<1900||y[0]>9999)throw u
-return Y(Date.UTC(y[0],y[1]-1,y[2])/864e5+25569)}
+var p=a.map(e=>Math.trunc(N(e())))
+if(p[0]<1900||p[0]>9999)throw u
+return Y(Date.UTC(p[0],p[1]-1,p[2])/864e5+25569)}
 NA(a,1,1)
-var s=Math.floor(N(a[0]())),t=new Date((Y(s)-25569)*864e5)
-return n=='YEAR'?t.getUTCFullYear():n=='MONTH'?t.getUTCMonth()+1:t.getUTCDate()}
+var d=Math.floor(N(a[0]())),dt=new Date((Y(d)-25569)*864e5)
+if(n[3]=='R')return dt.getUTCFullYear()
+return n[3]=='T'?dt.getUTCMonth()+1:dt.getUTCDate()}
 var G=n=>Math.trunc(N(n())),H=(v,r,t)=>{
-var b=-1,n=-1
+var p=-1,n=-1
 for(var j=r[2];j<=r[3];j++)for(var i=r[0];i<=r[1];i++){
 n++
 var x=K(i*1000+j)
 if(x==null||typeof x!=typeof v)continue
 var c=CM(x,v)
-if(!t){if(!c)return n;continue}
-if(t*c>0)return b
-b=n}
-return b}
+if(t?t*c>0:c==0)return t?p:n
+if(t)p=n}
+return p}
 var S=(a,n)=>{
 var ix=n=='INDEX',mt=n=='MATCH',L=a.length
 if(ix){
@@ -152,8 +153,8 @@ if(sn.has(x))continue
 sn.add(x)
 var y=C[x]
 if(y&&y.f)st.push(...y.s)}}
-var o=''
-for(var c6 of fc){var v=K(c6.k);o+=c6.n+'\t'+(v==null?'0':v.e?v.e:typeof v=='string'?JSON.stringify(v):typeof v=='boolean'?v?'TRUE':'FALSE':v?''+v:'0')+'\n'}
+var o='',fmt=v=>v==null?'0':v.e?v.e:typeof v=='string'?JSON.stringify(v):typeof v=='boolean'?v?'TRUE':'FALSE':v?''+v:'0'
+for(var c6 of fc)o+=c6.n+'\t'+fmt(K(c6.k))+'\n'
 return o}
 for(var id of r(I)){
 var s=''
